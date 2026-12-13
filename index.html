@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4JunzZz Tech POS — Kasir Teknologi &amp; Perangkat Digital</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            tech: {
+              950: '#070b14',
+              900: '#0f172a',
+              850: '#162033',
+              800: '#1e293b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Animasi transisi antar halaman aplikasi kasir teknologi */
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animasi-transisi-halaman {
+      animation: slideFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Aksen garis grid teknologi halus pada latar halaman */
+    .latar-grid-tech {
+      background-color: #f1f5f9;
+      background-image: radial-gradient(rgba(79, 70, 229, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="latar-grid-tech text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- NAVBAR UTAMA DENGAN NAVIGASI 4 HALAMAN (4JUNZZZ TECH POS)            -->
+  <!-- ===================================================================== -->
+  <header class="bg-tech-950 text-slate-100 sticky top-0 z-30 border-b border-indigo-500/20 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3.5 gap-3">
+        <!-- Identitas 4JunzZz Tech POS -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="bg-indigo-500/15 p-2.5 rounded-xl border border-indigo-400/35 shadow-inner">
+              <i data-lucide="cpu" class="w-6 h-6 text-indigo-400"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">4JunzZz Tech POS</h1>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                  Tech Edition
+                </span>
+              </div>
+              <p class="text-xs text-slate-400">4JunzZz Tech • Sistem Kasir Perangkat Keras &amp; Ekosistem Digital</p>
+            </div>
+          </div>
+
+          <!-- Lencana Jumlah Nota di Mobile -->
+          <span id="badgeInvoiceMobile" class="lg:hidden text-xs font-semibold bg-slate-800 text-emerald-400 border border-slate-700 px-3 py-1 rounded-full">
+            4 Nota
+          </span>
+        </div>
+
+        <!-- Menu Navigasi 4 Halaman -->
+        <nav aria-label="Navigasi Halaman Utama" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <button
+            type="button"
+            data-halaman-target="halaman-kasir"
+            class="tombol-nav-halaman px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer flex items-center gap-2 bg-indigo-600 text-white shadow-sm"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>Kasir</span>
+          </button>
+
+          <button
+            type="button"
+            data-halaman-target="halaman-riwayat"
+            class="tombol-nav-halaman px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white"
+          >
+            <i data-lucide="receipt" class="w-4 h-4"></i>
+            <span>Riwayat Transaksi</span>
+            <span id="badgeInvoiceNavbar" class="text-[11px] font-bold bg-slate-800 text-emerald-400 px-2 py-0.5 rounded-full border border-slate-700">4</span>
+          </button>
+
+          <button
+            type="button"
+            data-halaman-target="halaman-lab"
+            class="tombol-nav-halaman px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white"
+          >
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Uji Validasi &amp; Error</span>
+          </button>
+
+          <button
+            type="button"
+            data-halaman-target="halaman-dokumentasi"
+            class="tombol-nav-halaman px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white"
+          >
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>Ringkasan Sistem</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- KONTAINER UTAMA HALAMAN                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- HALAMAN 1: KASIR                                                    -->
+    <!-- =================================================================== -->
+    <section id="halaman-kasir" class="seksi-halaman animasi-transisi-halaman space-y-6">
+      <!-- Header Halaman 1 -->
+      <div class="bg-white/95 backdrop-blur rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-2 border border-indigo-100">
+            <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+            <span>4JunzZz Tech POS • Kasir Utama</span>
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kasir &amp; Checkout Perangkat Teknologi</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Pilih perangkat teknologi dari katalog 4JunzZz Tech, catat nomor seri garansi serta kode member pelanggan, dan proses pembayaran tunai.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="pindahHalaman('halaman-riwayat')"
+          class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer shrink-0"
+        >
+          <span>Lihat Riwayat Transaksi</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Kolom Kiri (7 Kolom): Katalog Perangkat Teknologi & Form Checkout -->
+        <div class="lg:col-span-7 bg-white/95 rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-tech-950 text-white px-6 py-4 flex items-center justify-between border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <i data-lucide="cpu" class="w-4 h-4 text-indigo-400"></i>
+              <h3 class="font-bold text-sm sm:text-base">Formulir Transaksi 4JunzZz Tech</h3>
+            </div>
+            <span class="text-xs font-semibold bg-indigo-500/15 text-indigo-300 px-3 py-1 rounded-full border border-indigo-400/30">Counter Tech 01</span>
+          </div>
+
+          <form id="formCheckoutGadget" novalidate class="p-6 space-y-5">
+            <!-- 1. Katalog Perangkat Teknologi -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-sm font-bold text-slate-800">
+                  1. Pilih Perangkat Teknologi <span class="text-rose-600">*</span>
+                </label>
+                <span class="text-xs text-slate-500">Klik kartu perangkat untuk memilih</span>
+              </div>
+              <div id="gridKatalogGadget" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Kartu produk dirender lewat JavaScript -->
+              </div>
+              <input type="hidden" id="inputIdProdukTerpilih" value="" />
+            </div>
+
+            <!-- 2. Jumlah Unit Beli -->
+            <div>
+              <label for="inputJumlahUnit" class="block text-sm font-bold text-slate-800 mb-1.5">
+                2. Jumlah Unit Dibeli <span class="text-rose-600">*</span>
+              </label>
+              <div class="flex items-center gap-2 max-w-xs">
+                <button
+                  type="button"
+                  id="btnKurangiUnit"
+                  aria-label="Kurangi jumlah unit"
+                  class="w-10 h-10 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-200 font-bold text-slate-900 transition cursor-pointer flex items-center justify-center"
+                >
+                  <i data-lucide="minus" class="w-4 h-4"></i>
+                </button>
+                <input
+                  type="number"
+                  id="inputJumlahUnit"
+                  value="1"
+                  min="1"
+                  class="w-full text-center rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <button
+                  type="button"
+                  id="btnTambahUnit"
+                  aria-label="Tambah jumlah unit"
+                  class="w-10 h-10 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-200 font-bold text-slate-900 transition cursor-pointer flex items-center justify-center"
+                >
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5">
+                Minimal pembelian 1 unit dan tidak melebihi ketersediaan stok gudang 4JunzZz Tech.
+              </p>
+            </div>
+
+            <!-- 3. Nomor Seri Garansi / Serial Number -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="inputSerialNumber" class="block text-sm font-bold text-slate-800">
+                  3. Nomor Seri Garansi Perangkat <span class="text-rose-600">*</span>
+                </label>
+                <span id="badgeStatusRegexSn" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  Menunggu pengisian
+                </span>
+              </div>
+              <input
+                type="text"
+                id="inputSerialNumber"
+                placeholder="Contoh: SN-KB-102938"
+                maxlength="12"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium tracking-wide text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+              />
+              <p class="text-xs text-slate-500 mt-1.5">
+                Format kartu garansi: awalan SN, diikuti 2 huruf kapital kategori perangkat, lalu 6 digit angka (contoh: <strong>SN-KB-102938</strong> atau <strong>SN-SD-990184</strong>).
+              </p>
+            </div>
+
+            <!-- 4. Kode Member Opsional -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="inputKodeMember" class="block text-sm font-bold text-slate-800">
+                  4. Kode Member 4JunzZz Tech <span class="text-xs font-normal text-slate-500">(Opsional — Potongan Rp50.000)</span>
+                </label>
+                <span id="badgeStatusRegexMember" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                  Opsional
+                </span>
+              </div>
+              <input
+                type="text"
+                id="inputKodeMember"
+                placeholder="Contoh: 4JUN-VIP-101 atau 4JUN-PRO-204"
+                maxlength="12"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium tracking-wide text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+              />
+              <p class="text-xs text-slate-500 mt-1.5">
+                Gunakan kartu member 4JunzZz Tech tingkat VIP atau PRO dengan 3 digit nomor anggota (contoh: <strong>4JUN-VIP-101</strong> atau <strong>4JUN-PRO-204</strong>).
+              </p>
+            </div>
+
+            <!-- 5. Uang Tunai Pembeli -->
+            <div>
+              <label for="inputUangTunai" class="block text-sm font-bold text-slate-800 mb-1.5">
+                5. Nominal Uang Tunai Diterima (Rp) <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="number"
+                id="inputUangTunai"
+                placeholder="Masukkan nominal pembayaran, misalnya 1500000"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+              />
+            </div>
+
+            <!-- Tombol Submit & Reset -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button
+                type="submit"
+                class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-5 rounded-xl shadow-sm transition cursor-pointer"
+              >
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Proses Pembayaran &amp; Cetak Struk</span>
+              </button>
+              <button
+                type="button"
+                id="btnResetFormKasir"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition cursor-pointer"
+              >
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>Bersihkan Form</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Kolom Kanan (5 Kolom): Ringkasan Tagihan, Status Transaksi, dan Struk Digital -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Ringkasan Tagihan Live -->
+          <div class="bg-white/95 rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <h3 class="font-bold text-slate-900 text-base">Rincian Tagihan Belanja</h3>
+              <span id="badgeStokTersedia" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                Stok: Belum dipilih
+              </span>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between text-slate-600">
+                <span>Perangkat Dipilih</span>
+                <span id="ringkasanNamaProduk" class="font-bold text-slate-900 text-right">Belum dipilih</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Jumlah Pembelian</span>
+                <span id="ringkasanJumlahUnit" class="font-semibold text-slate-800">1 unit</span>
+              </div>
+              <div class="flex justify-between text-slate-600">
+                <span>Subtotal Harga</span>
+                <span id="ringkasanSubtotal" class="font-semibold text-slate-800">Rp0</span>
+              </div>
+              <div class="flex justify-between text-emerald-700">
+                <span>Potongan Member 4JunzZz</span>
+                <span id="ringkasanPotonganMember" class="font-semibold">- Rp0</span>
+              </div>
+              <div class="border-t border-slate-200 pt-3 flex justify-between items-center">
+                <span class="font-bold text-slate-900 text-base">Total Pembayaran</span>
+                <span id="ringkasanTotalAkhir" class="text-2xl font-extrabold text-indigo-600">Rp0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kotak Notifikasi Status Transaksi -->
+          <div id="kotakStatusCheckout" class="hidden rounded-2xl border p-5 text-sm shadow-sm"></div>
+
+          <!-- Struk Digital 4JunzZz Tech POS -->
+          <div class="bg-tech-950 text-slate-100 rounded-2xl p-6 shadow-md border border-indigo-500/20 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-indigo-400 font-bold">Struk Digital • 4JunzZz Tech POS</p>
+                <h4 id="strukNoInvoice" class="text-base font-extrabold text-white mt-0.5">INV-2026-004</h4>
+              </div>
+              <span id="strukStatusGaransi" class="text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full">
+                Garansi Resmi Aktif
+              </span>
+            </div>
+
+            <div class="space-y-2.5 text-xs text-slate-300">
+              <div class="flex justify-between">
+                <span>Perangkat:</span>
+                <span id="strukNamaProduk" class="font-semibold text-white">Gaming Headset 7.1 Surround (1 unit)</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Nomor Seri Garansi:</span>
+                <span id="strukSerialNumber" class="text-indigo-300 font-semibold">SN-HS-774120</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Kode Member:</span>
+                <span id="strukKodeMember" class="text-emerald-400 font-semibold">4JUN-PRO-204</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Potongan Member:</span>
+                <span id="strukPotongan" class="text-emerald-400 font-semibold">- Rp50.000</span>
+              </div>
+              <div class="border-t border-dashed border-slate-700 my-2 pt-2.5 flex justify-between text-sm font-bold text-white">
+                <span>Total Dibayar:</span>
+                <span id="strukTotalBayar" class="text-indigo-400">Rp800.000</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Uang Tunai:</span>
+                <span id="strukUangTunai" class="font-medium">Rp850.000</span>
+              </div>
+              <div class="flex justify-between text-emerald-400 font-bold">
+                <span>Uang Kembalian:</span>
+                <span id="strukKembalian">Rp50.000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HALAMAN 2: RIWAYAT TRANSAKSI                                        -->
+    <!-- =================================================================== -->
+    <section id="halaman-riwayat" class="seksi-halaman hidden space-y-6">
+      <!-- Header Halaman 2 -->
+      <div class="bg-white/95 rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-2 border border-indigo-100">
+            <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+            <span>4JunzZz Tech POS • Riwayat Transaksi</span>
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Riwayat Transaksi &amp; Pengurutan Nilai Belanja</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Pantau seluruh catatan transaksi perangkat di 4JunzZz Tech dan susun ulang daftar berdasarkan nominal belanja tertinggi atau terendah.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="pindahHalaman('halaman-kasir')"
+          class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer shrink-0"
+        >
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Transaksi Baru di Kasir</span>
+        </button>
+      </div>
+
+      <!-- Kontrol Pengurutan & Ringkasan Proses -->
+      <div class="bg-white/95 rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 bg-slate-50 border-b border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                id="btnSortTertinggi"
+                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer inline-flex items-center gap-2"
+              >
+                <i data-lucide="arrow-down-wide-narrow" class="w-4 h-4"></i>
+                <span>Urutkan Tertinggi ke Terendah</span>
+              </button>
+
+              <button
+                type="button"
+                id="btnSortTerendah"
+                class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer inline-flex items-center gap-2"
+              >
+                <i data-lucide="arrow-up-narrow-wide" class="w-4 h-4"></i>
+                <span>Urutkan Terendah ke Tertinggi</span>
+              </button>
+
+              <button
+                type="button"
+                id="btnResetDataAwal"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer inline-flex items-center gap-2"
+              >
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                <span>Kembalikan Data Awal</span>
+              </button>
+            </div>
+
+            <span id="labelJumlahInvoice" class="text-xs font-bold bg-tech-950 text-emerald-400 px-3.5 py-1.5 rounded-full border border-slate-800">
+              Total: 4 Nota Penjualan
+            </span>
+          </div>
+
+          <!-- Ringkasan Statistik Pengurutan dalam Bahasa Natural -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white p-4 rounded-xl border border-slate-200">
+              <p class="text-xs text-slate-500 font-semibold">Mode Tampilan Daftar</p>
+              <p id="infoModeSort" class="text-sm font-bold text-slate-900 mt-1">Urutan Kronologis Masuk</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200">
+              <p class="text-xs text-slate-500 font-semibold">Statistik Proses Pengurutan</p>
+              <p id="infoMetrikSort" class="text-sm font-bold text-indigo-600 mt-1">0 putaran pengecekan, 0 pertukaran posisi</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200">
+              <p class="text-xs text-slate-500 font-semibold">Efisiensi Pengecekan</p>
+              <p id="infoFlagOptimasi" class="text-xs font-medium text-slate-600 mt-1">Berhenti otomatis apabila seluruh urutan sudah rapi</p>
+            </div>
+          </div>
+
+          <!-- Catatan Langkah Pertukaran dalam Bahasa Sehari-hari -->
+          <div class="bg-tech-950 text-slate-200 rounded-xl p-4 text-xs space-y-2 border border-slate-800">
+            <div class="flex items-center justify-between text-indigo-300 font-bold border-b border-slate-800 pb-2">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="list-ordered" class="w-4 h-4"></i>
+                <span>Catatan Langkah Pengurutan Transaksi</span>
+              </span>
+              <span class="text-slate-400 font-medium">Perbandingan Berpasangan</span>
+            </div>
+            <div id="logLangkahPertukaran" class="text-slate-300 leading-relaxed max-h-36 overflow-y-auto space-y-1">
+              Pilih salah satu tombol pengurutan di atas untuk melihat rincian langkah penyesuaian posisi nota transaksi.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Riwayat Nota Penjualan -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-100/80 text-xs uppercase tracking-wider text-slate-700">
+                <th class="py-3.5 px-4 font-bold">No.</th>
+                <th class="py-3.5 px-4 font-bold">Nomor Nota</th>
+                <th class="py-3.5 px-4 font-bold">Perangkat &amp; Jumlah</th>
+                <th class="py-3.5 px-4 font-bold">Nomor Seri Garansi</th>
+                <th class="py-3.5 px-4 font-bold">Kode Member</th>
+                <th class="py-3.5 px-4 font-bold text-right">Total Nominal Belanja</th>
+              </tr>
+            </thead>
+            <tbody id="bodyTabelInvoice" class="divide-y divide-slate-100 text-sm">
+              <!-- Baris nota dirender via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Ringkasan Total Penjualan -->
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span class="text-sm font-medium text-slate-600">Akumulasi Total Penjualan 4JunzZz Tech:</span>
+          <span id="labelTotalPendapatan" class="text-lg font-extrabold text-emerald-700">Rp0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HALAMAN 3: UJI VALIDASI & ERROR                                     -->
+    <!-- =================================================================== -->
+    <section id="halaman-lab" class="seksi-halaman hidden space-y-6">
+      <!-- Header Halaman 3 -->
+      <div class="bg-white/95 rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-2 border border-indigo-100">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>4JunzZz Tech POS • Uji Validasi &amp; Error</span>
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Uji Validasi Format &amp; Simulasi Penanganan Error</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Uji format nomor seri garansi dan kode member 4JunzZz Tech secara langsung, serta simulasikan penanganan kendala saat transaksi berlangsung.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <!-- KIRI: PEMERIKSAAN FORMAT NOMOR SERI & KARTU MEMBER -->
+        <div class="bg-white/95 rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-tech-950 text-white px-6 py-4 border-b border-slate-800">
+            <h3 class="font-bold text-base">Pemeriksaan Format Garansi &amp; Member</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Klik contoh uji atau ketik input sendiri untuk memeriksa kesesuaian format</p>
+          </div>
+
+          <div class="p-6 space-y-6">
+            <!-- Cek Nomor Seri Garansi -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm font-bold text-slate-800">1. Validasi Nomor Seri Garansi</span>
+                <span class="text-xs font-semibold bg-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-full">Standar Garansi Tech</span>
+              </div>
+
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="labInputSn"
+                  placeholder="Ketik nomor seri, misalnya SN-KB-102938"
+                  class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <button
+                  type="button"
+                  id="btnLabCekSn"
+                  class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition"
+                >
+                  Cek Nomor
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="text-slate-500 font-medium">Contoh uji:</span>
+                <button type="button" onclick="ujiPresetSn('SN-KB-102938')" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-semibold cursor-pointer hover:bg-emerald-200">
+                  SN-KB-102938 (Sesuai)
+                </button>
+                <button type="button" onclick="ujiPresetSn('sn-kb-102938')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-semibold cursor-pointer hover:bg-rose-200">
+                  sn-kb-102938 (Huruf Kecil)
+                </button>
+                <button type="button" onclick="ujiPresetSn('SN-K1-10293')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-semibold cursor-pointer hover:bg-rose-200">
+                  SN-K1-10293 (Digit Kurang)
+                </button>
+              </div>
+
+              <div id="outputLabSn" class="text-xs p-3.5 rounded-xl bg-white border border-slate-200 text-slate-600 leading-relaxed">
+                Hasil pemeriksaan kesesuaian nomor seri garansi akan ditampilkan di sini.
+              </div>
+            </div>
+
+            <!-- Cek Kode Member 4JunzZz Tech -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm font-bold text-slate-800">2. Validasi Kode Member 4JunzZz Tech</span>
+                <span class="text-xs font-semibold bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full">Member VIP &amp; PRO</span>
+              </div>
+
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="labInputMember"
+                  placeholder="Ketik kode member, misalnya 4JUN-VIP-101"
+                  class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <button
+                  type="button"
+                  id="btnLabCekMember"
+                  class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition"
+                >
+                  Cek Kode
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="text-slate-500 font-medium">Contoh uji:</span>
+                <button type="button" onclick="ujiPresetMember('4JUN-VIP-101')" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-semibold cursor-pointer hover:bg-emerald-200">
+                  4JUN-VIP-101 (Sesuai)
+                </button>
+                <button type="button" onclick="ujiPresetMember('4JUN-PRO-204')" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-semibold cursor-pointer hover:bg-emerald-200">
+                  4JUN-PRO-204 (Sesuai)
+                </button>
+                <button type="button" onclick="ujiPresetMember('4JUN-REG-101')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-semibold cursor-pointer hover:bg-rose-200">
+                  4JUN-REG-101 (Tingkat Tidak Terdaftar)
+                </button>
+              </div>
+
+              <div id="outputLabMember" class="text-xs p-3.5 rounded-xl bg-white border border-slate-200 text-slate-600 leading-relaxed">
+                Sistem menerima kartu member 4JunzZz Tech tingkat VIP atau PRO yang diikuti 3 digit nomor anggota.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KANAN: SIMULASI PENANGANAN ERROR OPERASIONAL KASIR -->
+        <div class="bg-white/95 rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-tech-950 text-white px-6 py-4 border-b border-slate-800">
+            <h3 class="font-bold text-base">Simulasi Penanganan Error Transaksi</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Uji respons sistem ketika terjadi kendala stok, format garansi, atau kekurangan uang tunai</p>
+          </div>
+
+          <div class="p-6 space-y-4">
+            <!-- Tombol Skenario Siap Pakai -->
+            <div>
+              <span class="block text-xs font-bold text-slate-700 mb-2">Pilih Skenario Pengujian Cepat:</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <button
+                  type="button"
+                  onclick="jalankanSkenarioLab('SUKSES')"
+                  class="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-left cursor-pointer transition"
+                >
+                  Skenario 1: Transaksi Normal &amp; Valid
+                </button>
+                <button
+                  type="button"
+                  onclick="jalankanSkenarioLab('STOK_HABIS')"
+                  class="p-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-900 font-bold text-left cursor-pointer transition"
+                >
+                  Skenario 2: Permintaan Melebihi Stok
+                </button>
+                <button
+                  type="button"
+                  onclick="jalankanSkenarioLab('SN_SALAH')"
+                  class="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-left cursor-pointer transition"
+                >
+                  Skenario 3: Nomor Seri Tidak Sesuai
+                </button>
+                <button
+                  type="button"
+                  onclick="jalankanSkenarioLab('UANG_KURANG')"
+                  class="p-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-900 font-bold text-left cursor-pointer transition"
+                >
+                  Skenario 4: Uang Pembayaran Kurang
+                </button>
+              </div>
+            </div>
+
+            <!-- Form Parameter Manual Simulasi -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Unit Beli (Stok 5)</label>
+                <input type="number" id="simUnitBeli" value="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Nomor Seri Garansi</label>
+                <input type="text" id="simSerialNumber" value="SN-KB-102938" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Uang Bayar (Tagihan 1 Jt)</label>
+                <input type="number" id="simUangBayar" value="1200000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="btnJalankanSimulasiManual"
+              class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              Jalankan Simulasi Pengecekan
+            </button>
+
+            <!-- Tampilan Tahapan Penanganan Sistem dalam Bahasa Natural -->
+            <div class="bg-tech-950 text-slate-200 rounded-xl p-4 text-xs space-y-2.5 border border-slate-800">
+              <div class="flex items-center justify-between text-indigo-300 font-bold border-b border-slate-800 pb-2">
+                <span>ALUR PENANGANAN ERROR • 4JUNZZZ TECH</span>
+                <span class="text-slate-400 font-medium">3 Tahap Pengamanan</span>
+              </div>
+              <div id="traceLangkahTry" class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 leading-relaxed">
+                Tahap 1 — Pemeriksaan &amp; Kalkulasi Utama: Menunggu simulasi dijalankan.
+              </div>
+              <div id="traceLangkahCatch" class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 leading-relaxed">
+                Tahap 2 — Penangkapan Kendala &amp; Peringatan: Menunggu simulasi dijalankan.
+              </div>
+              <div id="traceLangkahFinally" class="p-3 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-300 leading-relaxed">
+                Tahap 3 — Penyelesaian &amp; Penyegaran Layar: Menunggu simulasi dijalankan.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HALAMAN 4: RINGKASAN SISTEM                                          -->
+    <!-- =================================================================== -->
+    <section id="halaman-dokumentasi" class="seksi-halaman hidden space-y-6">
+      <!-- Header Halaman 4 -->
+      <div class="bg-white/95 rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-2 border border-indigo-100">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span>4JunzZz Tech POS • Ringkasan Sistem</span>
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Ringkasan Sistem &amp; Standar Layanan 4JunzZz Tech POS</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Gambaran menyeluruh mengenai pengurutan transaksi, perlindungan error, verifikasi format garansi dan member, serta pembagian modul layanan kasir.
+        </p>
+      </div>
+
+      <!-- 4 Pilar Layanan Sistem -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white/95 p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">01</span>
+            <h3 class="font-bold text-slate-900">Pengurutan Transaksi Bertahap</h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Layanan pengurutan riwayat transaksi membandingkan nilai belanja dua nota yang berdampingan secara berulang, menukar urutannya bila diperlukan, dan menghentikan proses lebih cepat ketika seluruh daftar sudah tersusun rapi.
+          </p>
+        </div>
+
+        <div class="bg-white/95 p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">02</span>
+            <h3 class="font-bold text-slate-900">Perlindungan Error Saat Checkout</h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Setiap transaksi diperiksa secara menyeluruh mulai dari ketersediaan stok perangkat, kesesuaian format garansi dan member, hingga kecukupan uang tunai, disertai pemulihan tampilan layar yang konsisten setelah proses selesai.
+          </p>
+        </div>
+
+        <div class="bg-white/95 p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">03</span>
+            <h3 class="font-bold text-slate-900">Verifikasi Format Garansi &amp; Member</h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Nomor seri garansi diverifikasi agar diawali kode SN, dua huruf kapital kategori perangkat, dan enam digit angka. Kartu member 4JunzZz Tech diperiksa untuk tingkat VIP maupun PRO dengan tiga digit nomor anggota.
+          </p>
+        </div>
+
+        <div class="bg-white/95 p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center justify-center">04</span>
+            <h3 class="font-bold text-slate-900">Struktur Modul Layanan Terpisah</h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Setiap fitur utama pada 4JunzZz Tech POS dipisahkan ke dalam fungsi yang berdiri sendiri dan saling terhubung rapi, memudahkan pemeliharaan serta pengembangan fitur kasir ke depannya.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tabel Daftar Modul Layanan Aplikasi -->
+      <div class="bg-white/95 rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-tech-950 text-white px-6 py-4 border-b border-slate-800">
+          <h3 class="font-bold text-base">Daftar Modul Layanan Utama &amp; Perannya</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 uppercase">
+                <th class="py-3.5 px-4 font-bold">Nama Modul Layanan</th>
+                <th class="py-3.5 px-4 font-bold">Data Masukan</th>
+                <th class="py-3.5 px-4 font-bold">Hasil Keluaran</th>
+                <th class="py-3.5 px-4 font-bold">Fungsi Operasional</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-indigo-700">Verifikasi Nomor Seri Garansi</td>
+                <td class="py-3.5 px-4">Teks nomor seri perangkat</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-700">Status Valid / Tidak Valid</td>
+                <td class="py-3.5 px-4">Memastikan nomor seri garansi sesuai standar resmi 4JunzZz Tech.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-indigo-700">Verifikasi Kode Member</td>
+                <td class="py-3.5 px-4">Teks kartu keanggotaan 4JunzZz</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-700">Status Valid / Tidak Valid</td>
+                <td class="py-3.5 px-4">Memeriksa keabsahan kartu member VIP atau PRO untuk potongan Rp50.000.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-indigo-700">Kalkulator Rincian Belanja</td>
+                <td class="py-3.5 px-4">Harga satuan, jumlah unit, status member</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-700">Subtotal, potongan, total akhir</td>
+                <td class="py-3.5 px-4">Menghitung total pembayaran bersih beserta potongan member pelanggan.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-indigo-700">Pemeriksa Pembayaran Tunai</td>
+                <td class="py-3.5 px-4">Uang tunai pembeli dan total tagihan</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-700">Nominal kembalian atau peringatan</td>
+                <td class="py-3.5 px-4">Memastikan pembayaran mencukupi sebelum nota transaksi diterbitkan.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-indigo-700">Pengurut Riwayat Transaksi</td>
+                <td class="py-3.5 px-4">Daftar nota dan arah urutan</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-700">Daftar terurut dan ringkasan proses</td>
+                <td class="py-3.5 px-4">Menyusun ulang riwayat transaksi berdasarkan nilai belanja terbesar atau terkecil.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-indigo-700">Pengatur Navigasi Halaman</td>
+                <td class="py-3.5 px-4">Pilihan menu tujuan</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-700">Tampilan halaman aktif</td>
+                <td class="py-3.5 px-4">Mengatur perpindahan antar empat halaman aplikasi kasir secara mulus.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Ringkasan Standar Aturan Bisnis Toko -->
+      <div class="bg-tech-950 text-slate-100 rounded-2xl p-6 shadow-md border border-indigo-500/20 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="file-check-2" class="w-5 h-5 text-indigo-400"></i>
+            <h3 class="font-bold text-base text-white">Ringkasan Layanan Unggulan 4JunzZz Tech POS</h3>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">
+            Standar Operasional Tech
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-300">
+          <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
+            <p class="font-bold text-white">1. Pelacakan Garansi Perangkat</p>
+            <p class="leading-relaxed">Setiap perangkat yang terjual tercatat nomor serinya untuk memudahkan pengecekan garansi di 4JunzZz Tech.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
+            <p class="font-bold text-white">2. Benefit Member VIP &amp; PRO</p>
+            <p class="leading-relaxed">Pemegang kartu member 4JunzZz Tech yang valid memperoleh potongan langsung Rp50.000 pada setiap transaksi.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
+            <p class="font-bold text-white">3. Sinkronisasi Stok &amp; Nota</p>
+            <p class="leading-relaxed">Stok katalog dan daftar riwayat transaksi langsung diperbarui begitu pembayaran tunai dinyatakan berhasil.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-tech-950 text-slate-400 text-xs py-4 text-center border-t border-slate-800 mt-auto">
+    <p>4JunzZz Tech POS — Sistem Kasir Perangkat Teknologi &amp; Manajemen Transaksi</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIKA JAVASCRIPT MODULAR (CAMELCASE & JSDOC)                         -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * @fileoverview Logika utama aplikasi 4JunzZz Tech POS — Kasir Teknologi & Perangkat Digital.
+     * Mencakup 4 konsep utama:
+     * 1. Implementasi algoritma Bubble Sort manual (urutkanTransaksiBubbleSort).
+     * 2. Penanganan pengecualian terstruktur (try...catch...finally & throw new Error).
+     * 3. Validasi input berbasis Regular Expression (validasiSerialNumber & validasiKodeMember).
+     * 4. Pemisahan fungsi modular berstandar penamaan camelCase dan dokumentasi JSDoc.
+     */
+
+    // =========================================================================
+    // 1. STATE & DATA KATALOG PERANGKAT TEKNOLOGI
+    // =========================================================================
+
+    /**
+     * Katalog awal perangkat teknologi beserta stok dan harga satuan (Rp).
+     * @type {Array<{idProduk: string, namaProduk: string, kategori: string, stok: number, harga: number}>}
+     */
+    const katalogProdukAwal = [
+      { idProduk: "PRD-01", namaProduk: "Mechanical Keyboard RGB", kategori: "Peripherals", stok: 8, harga: 750000 },
+      { idProduk: "PRD-02", namaProduk: "Wireless Ergonomic Mouse", kategori: "Peripherals", stok: 12, harga: 420000 },
+      { idProduk: "PRD-03", namaProduk: "USB-C Multiport Hub 7-in-1", kategori: "Accessories", stok: 10, harga: 350000 },
+      { idProduk: "PRD-04", namaProduk: "Gaming Headset 7.1 Surround", kategori: "Audio", stok: 6, harga: 850000 },
+      { idProduk: "PRD-05", namaProduk: "Webcam 4K Ultra HD", kategori: "Streaming", stok: 4, harga: 1250000 },
+      { idProduk: "PRD-06", namaProduk: "SSD NVMe Gen4 1TB", kategori: "Storage", stok: 7, harga: 1450000 }
+    ];
+
+    /**
+     * State katalog aktif yang stoknya berkurang setiap kali transaksi berhasil.
+     * @type {Array<{idProduk: string, namaProduk: string, kategori: string, stok: number, harga: number}>}
+     */
+    let daftarProdukGadget = katalogProdukAwal.map((item) => ({ ...item }));
+
+    /**
+     * Nominal potongan harga tetap untuk Kode Member 4JunzZz Tech valid (Rp50.000).
+     * @type {number}
+     */
+    const nominalPotonganMember = 50000;
+
+    /**
+     * Data awal (4 dummy invoice) riwayat transaksi penjualan di 4JunzZz Tech POS.
+     * @type {Array<{noInvoice: string, namaProduk: string, jumlahUnit: number, serialNumber: string, kodeMember: string, totalBayar: number}>}
+     */
+    const dataInvoiceDummyAwal = [
+      {
+        noInvoice: "INV-2026-001",
+        namaProduk: "USB-C Multiport Hub 7-in-1",
+        jumlahUnit: 1,
+        serialNumber: "SN-HB-401922",
+        kodeMember: "-",
+        totalBayar: 350000
+      },
+      {
+        noInvoice: "INV-2026-002",
+        namaProduk: "SSD NVMe Gen4 1TB",
+        jumlahUnit: 2,
+        serialNumber: "SN-SD-990184",
+        kodeMember: "4JUN-VIP-101",
+        totalBayar: 2850000
+      },
+      {
+        noInvoice: "INV-2026-003",
+        namaProduk: "Mechanical Keyboard RGB",
+        jumlahUnit: 1,
+        serialNumber: "SN-KB-102938",
+        kodeMember: "-",
+        totalBayar: 750000
+      },
+      {
+        noInvoice: "INV-2026-004",
+        namaProduk: "Gaming Headset 7.1 Surround",
+        jumlahUnit: 1,
+        serialNumber: "SN-HS-774120",
+        kodeMember: "4JUN-PRO-204",
+        totalBayar: 800000
+      }
+    ];
+
+    /**
+     * Daftar riwayat transaksi penjualan yang aktif pada sesi aplikasi.
+     * @type {Array<{noInvoice: string, namaProduk: string, jumlahUnit: number, serialNumber: string, kodeMember: string, totalBayar: number}>}
+     */
+    let riwayatTransaksiGadget = dataInvoiceDummyAwal.map((inv) => ({ ...inv }));
+
+    // =========================================================================
+    // 2. FUNGSI NAVIGASI MULTI-PAGE SPA
+    // =========================================================================
+
+    /**
+     * Mengganti tampilan halaman aktif berdasarkan ID section yang dipilih
+     * serta memperbarui gaya tombol aktif pada navbar utama.
+     *
+     * @param {string} idHalamanTujuan - ID elemen section tujuan (misal: "halaman-kasir").
+     * @returns {void}
+     */
+    function pindahHalaman(idHalamanTujuan) {
+      const semuaSeksi = document.querySelectorAll(".seksi-halaman");
+      const semuaTombolNav = document.querySelectorAll(".tombol-nav-halaman");
+
+      semuaSeksi.forEach((seksi) => {
+        seksi.classList.add("hidden");
+        seksi.classList.remove("animasi-transisi-halaman");
+      });
+
+      const seksiAktif = document.getElementById(idHalamanTujuan);
+      if (seksiAktif) {
+        seksiAktif.classList.remove("hidden");
+        void seksiAktif.offsetWidth;
+        seksiAktif.classList.add("animasi-transisi-halaman");
+      }
+
+      semuaTombolNav.forEach((tombol) => {
+        const target = tombol.getAttribute("data-halaman-target");
+        if (target === idHalamanTujuan) {
+          tombol.classList.remove("text-slate-300", "hover:bg-slate-800", "hover:text-white");
+          tombol.classList.add("bg-indigo-600", "text-white", "shadow-sm");
+        } else {
+          tombol.classList.remove("bg-indigo-600", "text-white", "shadow-sm");
+          tombol.classList.add("text-slate-300", "hover:bg-slate-800", "hover:text-white");
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 3. FUNGSI UTILITAS FORMATTER RUPIAH
+    // =========================================================================
+
+    /**
+     * Memformat nilai angka menjadi string mata uang Rupiah Indonesia.
+     *
+     * @param {number} nominal - Angka nominal uang.
+     * @returns {string} String Rupiah terformat (contoh: "Rp750.000").
+     */
+    function formatMataUangRupiah(nominal) {
+      return "Rp" + Number(nominal).toLocaleString("id-ID");
+    }
+
+    // =========================================================================
+    // 4. FUNGSI VALIDASI REGEX (SERIAL NUMBER & KODE MEMBER)
+    // =========================================================================
+
+    /**
+     * Memvalidasi format Serial Number Garansi perangkat menggunakan Regular Expression.
+     * Pola wajib: /^SN-[A-Z]{2}-[0-9]{6}$/ (contoh: SN-KB-102938).
+     *
+     * @param {string} serialNumber - String Serial Number yang diinputkan.
+     * @returns {boolean} True jika sesuai pola Regex, False jika tidak.
+     */
+    function validasiSerialNumber(serialNumber) {
+      const polaRegexSn = /^SN-[A-Z]{2}-[0-9]{6}$/;
+      return polaRegexSn.test(serialNumber.trim());
+    }
+
+    /**
+     * Memvalidasi format Kode Member 4JunzZz Tech menggunakan Regular Expression.
+     * Pola wajib: /^4JUN-(VIP|PRO)-[0-9]{3}$/ (contoh: 4JUN-VIP-101, 4JUN-PRO-204).
+     *
+     * @param {string} kodeMember - String Kode Member yang diinputkan.
+     * @returns {boolean} True jika sesuai pola Regex, False jika tidak.
+     */
+    function validasiKodeMember(kodeMember) {
+      const polaRegexMember = /^4JUN-(VIP|PRO)-[0-9]{3}$/;
+      return polaRegexMember.test(kodeMember.trim());
+    }
+
+    // =========================================================================
+    // 5. FUNGSI KALKULASI BELANJA & VALIDASI PEMBAYARAN
+    // =========================================================================
+
+    /**
+     * Menghitung subtotal harga perangkat, potongan member 4JunzZz Tech, dan total akhir.
+     *
+     * @param {number} hargaSatuan - Harga satu unit perangkat.
+     * @param {number} jumlahUnit - Jumlah unit yang dibeli.
+     * @param {boolean} isMemberValid - True jika kode member valid diterapkan.
+     * @returns {{subtotal: number, potongan: number, totalAkhir: number}} Objek rincian biaya.
+     */
+    function hitungTotalBelanja(hargaSatuan, jumlahUnit, isMemberValid) {
+      const subtotal = hargaSatuan * jumlahUnit;
+      const potongan = isMemberValid ? Math.min(subtotal, nominalPotonganMember) : 0;
+      const totalAkhir = subtotal - potongan;
+
+      return {
+        subtotal,
+        potongan,
+        totalAkhir
+      };
+    }
+
+    /**
+     * Memvalidasi uang tunai pembeli dan mengembalikan nominal kembalian.
+     *
+     * @param {number} uangTunai - Nominal uang yang dibayarkan pembeli.
+     * @param {number} totalTagihan - Total tagihan transaksi.
+     * @returns {number} Nominal kembalian pembeli.
+     * @throws {Error} Melempar pengecualian jika uang tunai bukan angka valid atau kurang dari tagihan.
+     */
+    function validasiDanHitungPembayaran(uangTunai, totalTagihan) {
+      if (typeof uangTunai !== "number" || Number.isNaN(uangTunai) || uangTunai <= 0) {
+        throw new Error("Nominal uang tunai pembeli harus berupa angka yang valid dan lebih dari Rp0.");
+      }
+      if (uangTunai < totalTagihan) {
+        const nominalKurang = formatMataUangRupiah(totalTagihan - uangTunai);
+        throw new Error(`Uang tunai yang diterima masih kurang ${nominalKurang} dari total tagihan (${formatMataUangRupiah(totalTagihan)}).`);
+      }
+      return uangTunai - totalTagihan;
+    }
+
+    // =========================================================================
+    // 6. FUNGSI ALGORITMA BUBBLE SORT MANUAL
+    // =========================================================================
+
+    /**
+     * Mengurutkan daftar invoice penjualan perangkat berdasarkan 'totalBayar'
+     * menggunakan algoritma Bubble Sort secara manual (tanpa Array.prototype.sort())
+     * dengan flag optimasi 'sudahTerurut'.
+     *
+     * @param {Array<Object>} daftarInvoice - Array objek invoice transaksi.
+     * @param {boolean} [urutanMenurun=true] - True untuk Tertinggi -> Terendah, False untuk Terendah -> Tertinggi.
+     * @returns {{hasilUrut: Array<Object>, jumlahIterasi: number, jumlahSwap: number, logLangkah: Array<string>}}
+     *          Objek hasil pengurutan beserta statistik iterasi, swap, dan log langkah.
+     */
+    function urutkanTransaksiBubbleSort(daftarInvoice, urutanMenurun = true) {
+      const hasilUrut = [...daftarInvoice];
+      const panjangArray = hasilUrut.length;
+      let jumlahIterasi = 0;
+      let jumlahSwap = 0;
+      const logLangkah = [];
+
+      for (let i = 0; i < panjangArray - 1; i++) {
+        let sudahTerurut = true;
+        jumlahIterasi++;
+
+        for (let j = 0; j < panjangArray - i - 1; j++) {
+          const kiri = hasilUrut[j];
+          const kanan = hasilUrut[j + 1];
+
+          const perluTukar = urutanMenurun
+            ? kiri.totalBayar < kanan.totalBayar
+            : kiri.totalBayar > kanan.totalBayar;
+
+          if (perluTukar) {
+            const penampungSementara = hasilUrut[j];
+            hasilUrut[j] = hasilUrut[j + 1];
+            hasilUrut[j + 1] = penampungSementara;
+
+            jumlahSwap++;
+            sudahTerurut = false;
+
+            logLangkah.push(
+              `Putaran ${jumlahIterasi}: Menukar posisi nota ${kiri.noInvoice} (${formatMataUangRupiah(kiri.totalBayar)}) dengan nota ${kanan.noInvoice} (${formatMataUangRupiah(kanan.totalBayar)}).`
+            );
+          }
+        }
+
+        // Optimasi: hentikan perulangan jika tidak ada pertukaran elemen sama sekali
+        if (sudahTerurut) {
+          logLangkah.push(
+            `Pengurutan selesai lebih cepat pada putaran ke-${jumlahIterasi} karena seluruh urutan nota sudah rapi.`
+          );
+          break;
+        }
+      }
+
+      if (logLangkah.length === 0) {
+        logLangkah.push("Seluruh nota transaksi sudah berada pada urutan yang sesuai tanpa memerlukan pertukaran.");
+      }
+
+      return {
+        hasilUrut,
+        jumlahIterasi,
+        jumlahSwap,
+        logLangkah
+      };
+    }
+
+    // =========================================================================
+    // 7. FUNGSI INTERAKSI HALAMAN 1 (KASIR & CHECKOUT)
+    // =========================================================================
+
+    /**
+     * Merender kartu katalog perangkat teknologi beserta informasi harga dan sisa stok.
+     *
+     * @returns {void}
+     */
+    function renderKatalogProdukKasir() {
+      const wadahKatalog = document.getElementById("gridKatalogGadget");
+      const idTerpilih = document.getElementById("inputIdProdukTerpilih").value;
+      wadahKatalog.innerHTML = "";
+
+      daftarProdukGadget.forEach((produk) => {
+        const isTerpilih = idTerpilih === produk.idProduk;
+        const isStokHabis = produk.stok <= 0;
+
+        const kartu = document.createElement("button");
+        kartu.type = "button";
+        kartu.disabled = isStokHabis;
+
+        if (isStokHabis) {
+          kartu.className = "text-left p-3.5 rounded-xl border border-slate-200 bg-slate-100 opacity-60 cursor-not-allowed";
+        } else if (isTerpilih) {
+          kartu.className = "text-left p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 shadow-sm transition cursor-pointer";
+        } else {
+          kartu.className = "text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-slate-100 transition cursor-pointer";
+        }
+
+        kartu.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-600">${produk.kategori}</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full ${isStokHabis ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-800'} font-semibold">
+              Stok: ${produk.stok}
+            </span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 mt-1.5">${produk.namaProduk}</div>
+          <div class="text-xs font-extrabold text-slate-700 mt-1">${formatMataUangRupiah(produk.harga)}</div>
+        `;
+
+        kartu.addEventListener("click", () => {
+          document.getElementById("inputIdProdukTerpilih").value = produk.idProduk;
+          renderKatalogProdukKasir();
+          perbaruiKalkulatorTagihan();
+        });
+
+        wadahKatalog.appendChild(kartu);
+      });
+    }
+
+    /**
+     * Memperbarui panel kalkulator tagihan checkout di sisi kanan secara real-time.
+     *
+     * @returns {void}
+     */
+    function perbaruiKalkulatorTagihan() {
+      const idProduk = document.getElementById("inputIdProdukTerpilih").value;
+      const jumlahUnit = Math.max(0, parseInt(document.getElementById("inputJumlahUnit").value, 10) || 0);
+      const teksMember = document.getElementById("inputKodeMember").value.trim();
+      const produkObj = daftarProdukGadget.find((item) => item.idProduk === idProduk);
+
+      document.getElementById("badgeStokTersedia").textContent = produkObj ? `Tersedia: ${produkObj.stok} unit` : "Stok: Belum dipilih";
+      document.getElementById("ringkasanNamaProduk").textContent = produkObj ? produkObj.namaProduk : "Belum dipilih";
+      document.getElementById("ringkasanJumlahUnit").textContent = `${jumlahUnit} unit`;
+
+      if (!produkObj || jumlahUnit === 0) {
+        document.getElementById("ringkasanSubtotal").textContent = "Rp0";
+        document.getElementById("ringkasanPotonganMember").textContent = "- Rp0";
+        document.getElementById("ringkasanTotalAkhir").textContent = "Rp0";
+        return;
+      }
+
+      const isMemberValid = teksMember !== "" && validasiKodeMember(teksMember);
+      const rincian = hitungTotalBelanja(produkObj.harga, jumlahUnit, isMemberValid);
+
+      document.getElementById("ringkasanSubtotal").textContent = formatMataUangRupiah(rincian.subtotal);
+      document.getElementById("ringkasanPotonganMember").textContent = `- ${formatMataUangRupiah(rincian.potongan)}`;
+      document.getElementById("ringkasanTotalAkhir").textContent = formatMataUangRupiah(rincian.totalAkhir);
+    }
+
+    /**
+     * Menampilkan kotak status eksekusi transaksi (sukses atau peringatan kesalahan) pada Halaman 1.
+     *
+     * @param {"sukses" | "error"} jenis - Jenis notifikasi.
+     * @param {string} judul - Judul pesan.
+     * @param {string} detail - Rincian pesan.
+     * @returns {void}
+     */
+    function tampilkanStatusCheckout(jenis, judul, detail) {
+      const kotak = document.getElementById("kotakStatusCheckout");
+      kotak.classList.remove(
+        "hidden",
+        "bg-rose-50", "border-rose-300", "text-rose-900",
+        "bg-emerald-50", "border-emerald-300", "text-emerald-900"
+      );
+
+      if (jenis === "error") {
+        kotak.classList.add("bg-rose-50", "border-rose-300", "text-rose-900");
+      } else {
+        kotak.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
+      }
+
+      kotak.innerHTML = `
+        <div class="font-extrabold text-sm mb-1">${judul}</div>
+        <div class="text-xs leading-relaxed">${detail}</div>
+      `;
+    }
+
+    /**
+     * Memproses transaksi checkout pembelian perangkat di dalam blok try-catch-finally.
+     * Memvalidasi pilihan produk, stok unit, Serial Number, Kode Member, dan uang tunai.
+     *
+     * @param {Event} event - Event submit form checkout.
+     * @returns {void}
+     */
+    function prosesCheckoutTransaksi(event) {
+      event.preventDefault();
+
+      const idProduk = document.getElementById("inputIdProdukTerpilih").value;
+      const jumlahUnit = Number(document.getElementById("inputJumlahUnit").value);
+      const teksSn = document.getElementById("inputSerialNumber").value.trim();
+      const teksMember = document.getElementById("inputKodeMember").value.trim();
+      const uangTunai = Number(document.getElementById("inputUangTunai").value);
+
+      try {
+        // 1. Validasi produk terpilih
+        const produkTerpilih = daftarProdukGadget.find((item) => item.idProduk === idProduk);
+        if (!produkTerpilih) {
+          throw new Error("Silakan pilih salah satu perangkat dari katalog 4JunzZz Tech terlebih dahulu.");
+        }
+
+        // 2. Validasi jumlah unit & ketersediaan stok
+        if (!Number.isInteger(jumlahUnit) || jumlahUnit <= 0) {
+          throw new Error("Jumlah unit yang dibeli minimal harus 1 unit.");
+        }
+        if (jumlahUnit > produkTerpilih.stok) {
+          throw new Error(`Jumlah permintaan melebihi stok gudang. Sisa stok untuk ${produkTerpilih.namaProduk} hanya ${produkTerpilih.stok} unit.`);
+        }
+
+        // 3. Validasi Regex Serial Number Garansi
+        if (!validasiSerialNumber(teksSn)) {
+          throw new Error("Format Nomor Seri Garansi tidak sesuai. Gunakan format resmi seperti contoh SN-KB-102938.");
+        }
+
+        // 4. Validasi Regex Kode Member 4JunzZz Tech (jika diisi)
+        let isMemberValid = false;
+        let kodeMemberFinal = "-";
+        if (teksMember !== "") {
+          if (!validasiKodeMember(teksMember)) {
+            throw new Error("Format Kode Member tidak dikenali. Gunakan format keanggotaan 4JunzZz Tech tingkat VIP atau PRO seperti contoh 4JUN-VIP-101.");
+          }
+          isMemberValid = true;
+          kodeMemberFinal = teksMember;
+        }
+
+        // 5. Kalkulasi tagihan & validasi pembayaran
+        const rincianBiaya = hitungTotalBelanja(produkTerpilih.harga, jumlahUnit, isMemberValid);
+        const nominalKembalian = validasiDanHitungPembayaran(uangTunai, rincianBiaya.totalAkhir);
+
+        // 6. Kurangi stok produk & simpan invoice baru ke riwayat
+        produkTerpilih.stok -= jumlahUnit;
+
+        const nomorUrutInvoice = String(riwayatTransaksiGadget.length + 1).padStart(3, "0");
+        const invoiceBaru = {
+          noInvoice: `INV-2026-${nomorUrutInvoice}`,
+          namaProduk: produkTerpilih.namaProduk,
+          jumlahUnit: jumlahUnit,
+          serialNumber: teksSn,
+          kodeMember: kodeMemberFinal,
+          totalBayar: rincianBiaya.totalAkhir
+        };
+
+        riwayatTransaksiGadget.push(invoiceBaru);
+
+        // Perbarui Struk Digital 4JunzZz Tech POS
+        document.getElementById("strukNoInvoice").textContent = invoiceBaru.noInvoice;
+        document.getElementById("strukNamaProduk").textContent = `${invoiceBaru.namaProduk} (${invoiceBaru.jumlahUnit} unit)`;
+        document.getElementById("strukSerialNumber").textContent = invoiceBaru.serialNumber;
+        document.getElementById("strukKodeMember").textContent = invoiceBaru.kodeMember;
+        document.getElementById("strukPotongan").textContent = `- ${formatMataUangRupiah(rincianBiaya.potongan)}`;
+        document.getElementById("strukTotalBayar").textContent = formatMataUangRupiah(invoiceBaru.totalBayar);
+        document.getElementById("strukUangTunai").textContent = formatMataUangRupiah(uangTunai);
+        document.getElementById("strukKembalian").textContent = formatMataUangRupiah(nominalKembalian);
+
+        // Sinkronisasi tampilan katalog, tabel riwayat, dan badge navbar
+        renderKatalogProdukKasir();
+        renderTabelRiwayatInvoice(riwayatTransaksiGadget);
+        perbaruiBadgeJumlahInvoice();
+
+        tampilkanStatusCheckout(
+          "sukses",
+          `Pembayaran Berhasil (${invoiceBaru.noInvoice})`,
+          `Transaksi di 4JunzZz Tech POS telah tercatat. Uang kembalian pelanggan sebesar <strong>${formatMataUangRupiah(nominalKembalian)}</strong> dan nota otomatis masuk ke Riwayat Transaksi.`
+        );
+
+        resetFormCheckout(false);
+
+      } catch (error) {
+        tampilkanStatusCheckout(
+          "error",
+          "Transaksi Belum Dapat Diproses",
+          error.message
+        );
+      } finally {
+        perbaruiKalkulatorTagihan();
+      }
+    }
+
+    /**
+     * Mengembalikan seluruh input formulir checkout ke keadaan semula.
+     *
+     * @param {boolean} [sembunyikanNotifikasi=true] - True untuk menyembunyikan kotak status.
+     * @returns {void}
+     */
+    function resetFormCheckout(sembunyikanNotifikasi = true) {
+      document.getElementById("formCheckoutGadget").reset();
+      document.getElementById("inputIdProdukTerpilih").value = "";
+      document.getElementById("inputJumlahUnit").value = 1;
+
+      const badgeSn = document.getElementById("badgeStatusRegexSn");
+      badgeSn.textContent = "Menunggu pengisian";
+      badgeSn.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600";
+
+      const badgeMember = document.getElementById("badgeStatusRegexMember");
+      badgeMember.textContent = "Opsional";
+      badgeMember.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600";
+
+      if (sembunyikanNotifikasi) {
+        document.getElementById("kotakStatusCheckout").classList.add("hidden");
+      }
+
+      renderKatalogProdukKasir();
+      perbaruiKalkulatorTagihan();
+    }
+
+    // =========================================================================
+    // 8. FUNGSI INTERAKSI HALAMAN 2 (RIWAYAT TRANSAKSI & PENGURUTAN)
+    // =========================================================================
+
+    /**
+     * Merender baris tabel riwayat invoice pada Halaman 2 dan memperbarui total pendapatan.
+     *
+     * @param {Array<Object>} daftarDataInvoice - Daftar transaksi yang akan ditampilkan.
+     * @returns {void}
+     */
+    function renderTabelRiwayatInvoice(daftarDataInvoice) {
+      const tbody = document.getElementById("bodyTabelInvoice");
+      const labelJumlah = document.getElementById("labelJumlahInvoice");
+      const labelPendapatan = document.getElementById("labelTotalPendapatan");
+
+      tbody.innerHTML = "";
+      let akumulasiPendapatan = 0;
+
+      daftarDataInvoice.forEach((inv, indeks) => {
+        akumulasiPendapatan += inv.totalBayar;
+
+        const tampilanMember = inv.kodeMember !== "-"
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">${inv.kodeMember}</span>`
+          : `<span class="text-slate-400 text-xs">Non-Member</span>`;
+
+        const barisHtml = `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3.5 px-4 text-xs font-bold text-slate-500">${indeks + 1}</td>
+            <td class="py-3.5 px-4 text-xs font-bold text-slate-900">${inv.noInvoice}</td>
+            <td class="py-3.5 px-4">
+              <span class="font-bold text-slate-900">${inv.namaProduk}</span>
+              <span class="text-xs text-slate-500 ml-1">(${inv.jumlahUnit} unit)</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-indigo-700 font-semibold">${inv.serialNumber}</td>
+            <td class="py-3.5 px-4">${tampilanMember}</td>
+            <td class="py-3.5 px-4 text-right font-extrabold text-slate-900">${formatMataUangRupiah(inv.totalBayar)}</td>
+          </tr>
+        `;
+        tbody.insertAdjacentHTML("beforeend", barisHtml);
+      });
+
+      labelJumlah.textContent = `Total: ${daftarDataInvoice.length} Nota Penjualan`;
+      labelPendapatan.textContent = formatMataUangRupiah(akumulasiPendapatan);
+    }
+
+    /**
+     * Memperbarui lencana jumlah invoice pada Navbar desktop dan mobile.
+     *
+     * @returns {void}
+     */
+    function perbaruiBadgeJumlahInvoice() {
+      const jumlah = riwayatTransaksiGadget.length;
+      document.getElementById("badgeInvoiceNavbar").textContent = jumlah;
+      document.getElementById("badgeInvoiceMobile").textContent = `${jumlah} Nota`;
+    }
+
+    // =========================================================================
+    // 9. FUNGSI INTERAKSI HALAMAN 3 (UJI VALIDASI & ERROR)
+    // =========================================================================
+
+    /**
+     * Mengisi input pengujian Regex Serial Number dengan preset dan menjalankan uji validasi.
+     *
+     * @param {string} contohSn - Contoh Serial Number.
+     * @returns {void}
+     */
+    function ujiPresetSn(contohSn) {
+      document.getElementById("labInputSn").value = contohSn;
+      jalankanUjiRegexSnLab();
+    }
+
+    /**
+     * Mengisi input pengujian Regex Kode Member dengan preset dan menjalankan uji validasi.
+     *
+     * @param {string} contohMember - Contoh Kode Member.
+     * @returns {void}
+     */
+    function ujiPresetMember(contohMember) {
+      document.getElementById("labInputMember").value = contohMember;
+      jalankanUjiRegexMemberLab();
+    }
+
+    /**
+     * Menguji pola Regex Serial Number pada Halaman 3.
+     *
+     * @returns {void}
+     */
+    function jalankanUjiRegexSnLab() {
+      const teks = document.getElementById("labInputSn").value;
+      const wadahOutput = document.getElementById("outputLabSn");
+      const valid = validasiSerialNumber(teks);
+
+      if (valid) {
+        wadahOutput.className = "text-xs p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 leading-relaxed";
+        wadahOutput.innerHTML = `<strong>Format Sesuai:</strong> Nomor seri <strong>"${teks}"</strong> valid dan memenuhi standar garansi resmi 4JunzZz Tech.`;
+      } else {
+        wadahOutput.className = "text-xs p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 leading-relaxed";
+        wadahOutput.innerHTML = `<strong>Format Tidak Sesuai:</strong> Nomor seri <strong>"${teks}"</strong> ditolak karena harus diawali SN, diikuti 2 huruf kapital kategori dan 6 digit angka (contoh: SN-KB-102938).`;
+      }
+    }
+
+    /**
+     * Menguji pola Regex Kode Member 4JunzZz Tech pada Halaman 3.
+     *
+     * @returns {void}
+     */
+    function jalankanUjiRegexMemberLab() {
+      const teks = document.getElementById("labInputMember").value;
+      const wadahOutput = document.getElementById("outputLabMember");
+      const valid = validasiKodeMember(teks);
+
+      if (valid) {
+        wadahOutput.className = "text-xs p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 leading-relaxed";
+        wadahOutput.innerHTML = `<strong>Kartu Member Terverifikasi:</strong> Kode <strong>"${teks}"</strong> sah dan berhak memperoleh potongan harga Rp50.000 di 4JunzZz Tech.`;
+      } else {
+        wadahOutput.className = "text-xs p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 leading-relaxed";
+        wadahOutput.innerHTML = `<strong>Kartu Member Tidak Dikenali:</strong> Kode <strong>"${teks}"</strong> tidak sesuai dengan format keanggotaan 4JunzZz Tech tingkat VIP atau PRO.`;
+      }
+    }
+
+    /**
+     * Memuat skenario pengujian siap pakai pada simulator operasional kasir.
+     *
+     * @param {"SUKSES" | "STOK_HABIS" | "SN_SALAH" | "UANG_KURANG"} namaSkenario - Kode skenario.
+     * @returns {void}
+     */
+    function jalankanSkenarioLab(namaSkenario) {
+      const inputUnit = document.getElementById("simUnitBeli");
+      const inputSn = document.getElementById("simSerialNumber");
+      const inputBayar = document.getElementById("simUangBayar");
+
+      if (namaSkenario === "SUKSES") {
+        inputUnit.value = 2;
+        inputSn.value = "SN-KB-102938";
+        inputBayar.value = 1200000;
+      } else if (namaSkenario === "STOK_HABIS") {
+        inputUnit.value = 9;
+        inputSn.value = "SN-KB-102938";
+        inputBayar.value = 5000000;
+      } else if (namaSkenario === "SN_SALAH") {
+        inputUnit.value = 1;
+        inputSn.value = "sn-salah-99";
+        inputBayar.value = 600000;
+      } else if (namaSkenario === "UANG_KURANG") {
+        inputUnit.value = 2;
+        inputSn.value = "SN-KB-102938";
+        inputBayar.value = 400000;
+      }
+
+      eksekusiTraceTryCatch();
+    }
+
+    /**
+     * Menjalankan simulasi transaksi teknologi di dalam blok try -> catch -> finally
+     * dan menampilkan alur penanganannya dalam bahasa Indonesia yang natural pada Halaman 3.
+     *
+     * @returns {void}
+     */
+    function eksekusiTraceTryCatch() {
+      const stokSimulasi = 5;
+      const hargaSatuanSimulasi = 500000;
+
+      const unitBeli = Number(document.getElementById("simUnitBeli").value);
+      const serialNumber = document.getElementById("simSerialNumber").value.trim();
+      const uangBayar = Number(document.getElementById("simUangBayar").value);
+
+      const elTry = document.getElementById("traceLangkahTry");
+      const elCatch = document.getElementById("traceLangkahCatch");
+      const elFinally = document.getElementById("traceLangkahFinally");
+
+      try {
+        if (!Number.isInteger(unitBeli) || unitBeli <= 0) {
+          throw new Error("Jumlah unit yang diminta tidak valid karena minimal pembelian adalah 1 unit.");
+        }
+        if (unitBeli > stokSimulasi) {
+          throw new Error(`Permintaan sebanyak ${unitBeli} unit melebihi sisa stok gudang 4JunzZz Tech yang tersedia (${stokSimulasi} unit).`);
+        }
+        if (!validasiSerialNumber(serialNumber)) {
+          throw new Error(`Nomor seri garansi "${serialNumber}" tidak memenuhi format standar garansi 4JunzZz Tech.`);
+        }
+
+        const totalTagihan = hargaSatuanSimulasi * unitBeli;
+        const kembalian = validasiDanHitungPembayaran(uangBayar, totalTagihan);
+
+        elTry.className = "p-3 rounded-lg bg-emerald-950/90 border border-emerald-500 text-emerald-200 leading-relaxed";
+        elTry.textContent = `Tahap 1 — Pemeriksaan Berhasil: Seluruh syarat transaksi terpenuhi. Total tagihan ${formatMataUangRupiah(totalTagihan)} dan kembalian ${formatMataUangRupiah(kembalian)}.`;
+
+        elCatch.className = "p-3 rounded-lg bg-slate-800/60 border border-slate-700 text-slate-400 leading-relaxed";
+        elCatch.textContent = "Tahap 2 — Penanganan Kendala: Tidak ditemukan kesalahan sehingga tidak ada peringatan yang perlu dimunculkan.";
+
+      } catch (error) {
+        elTry.className = "p-3 rounded-lg bg-amber-950/80 border border-amber-500 text-amber-200 leading-relaxed";
+        elTry.textContent = "Tahap 1 — Pemeriksaan Dihentikan: Proses transaksi dihentikan sementara karena ditemukan ketidaksesuaian data.";
+
+        elCatch.className = "p-3 rounded-lg bg-rose-950/90 border border-rose-500 text-rose-200 leading-relaxed";
+        elCatch.textContent = `Tahap 2 — Peringatan Sistem: ${error.message}`;
+
+      } finally {
+        elFinally.className = "p-3 rounded-lg bg-indigo-950/90 border border-indigo-500 text-indigo-200 leading-relaxed";
+        elFinally.textContent = `Tahap 3 — Penyelesaian Sesi: Status layar kasir 4JunzZz Tech dipastikan tetap stabil dan siap untuk transaksi berikutnya (${new Date().toLocaleTimeString("id-ID")}).`;
+      }
+    }
+
+    // =========================================================================
+    // 10. INISIALISASI APLIKASI & EVENT LISTENER
+    // =========================================================================
+
+    /**
+     * Menginisialisasi seluruh komponen UI, ikon Lucide, dan event listener aplikasi.
+     *
+     * @returns {void}
+     */
+    function inisialisasiAplikasiTechPos() {
+      // Inisialisasi ikon Lucide
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // Event navigasi 4 halaman di Navbar
+      document.querySelectorAll(".tombol-nav-halaman").forEach((tombol) => {
+        tombol.addEventListener("click", () => {
+          const halamanTujuan = tombol.getAttribute("data-halaman-target");
+          pindahHalaman(halamanTujuan);
+        });
+      });
+
+      // Render awal katalog & tabel riwayat
+      renderKatalogProdukKasir();
+      renderTabelRiwayatInvoice(riwayatTransaksiGadget);
+      perbaruiBadgeJumlahInvoice();
+
+      // Kontrol stepper jumlah unit (- / +)
+      document.getElementById("btnKurangiUnit").addEventListener("click", () => {
+        const input = document.getElementById("inputJumlahUnit");
+        const nilai = parseInt(input.value, 10) || 1;
+        if (nilai > 1) {
+          input.value = nilai - 1;
+          perbaruiKalkulatorTagihan();
+        }
+      });
+
+      document.getElementById("btnTambahUnit").addEventListener("click", () => {
+        const input = document.getElementById("inputJumlahUnit");
+        const nilai = parseInt(input.value, 10) || 1;
+        input.value = nilai + 1;
+        perbaruiKalkulatorTagihan();
+      });
+
+      document.getElementById("inputJumlahUnit").addEventListener("input", perbaruiKalkulatorTagihan);
+
+      // Validasi Regex real-time Serial Number pada Halaman 1
+      document.getElementById("inputSerialNumber").addEventListener("input", (event) => {
+        const nilai = event.target.value.trim();
+        const badge = document.getElementById("badgeStatusRegexSn");
+
+        if (nilai === "") {
+          badge.textContent = "Menunggu pengisian";
+          badge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600";
+        } else if (validasiSerialNumber(nilai)) {
+          badge.textContent = "Nomor Seri Sesuai";
+          badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+        } else {
+          badge.textContent = "Format Belum Sesuai";
+          badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800";
+        }
+      });
+
+      // Validasi Regex real-time Kode Member pada Halaman 1
+      document.getElementById("inputKodeMember").addEventListener("input", (event) => {
+        const nilai = event.target.value.trim();
+        const badge = document.getElementById("badgeStatusRegexMember");
+
+        if (nilai === "") {
+          badge.textContent = "Opsional";
+          badge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600";
+        } else if (validasiKodeMember(nilai)) {
+          badge.textContent = "Potongan Rp50.000 Aktif";
+          badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+        } else {
+          badge.textContent = "Kode Tidak Terdaftar";
+          badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800";
+        }
+        perbaruiKalkulatorTagihan();
+      });
+
+      // Submit & Reset Form Halaman 1
+      document.getElementById("formCheckoutGadget").addEventListener("submit", prosesCheckoutTransaksi);
+      document.getElementById("btnResetFormKasir").addEventListener("click", () => resetFormCheckout(true));
+
+      // Kontrol Pengurutan Bubble Sort pada Halaman 2
+      document.getElementById("btnSortTertinggi").addEventListener("click", () => {
+        const hasil = urutkanTransaksiBubbleSort(riwayatTransaksiGadget, true);
+        renderTabelRiwayatInvoice(hasil.hasilUrut);
+        document.getElementById("infoModeSort").textContent = "Tertinggi ke Terendah";
+        document.getElementById("infoMetrikSort").textContent = `${hasil.jumlahIterasi} putaran pengecekan, ${hasil.jumlahSwap} pertukaran posisi`;
+        document.getElementById("infoFlagOptimasi").textContent = "Pengecekan otomatis berhenti segera setelah seluruh daftar rapi";
+        document.getElementById("logLangkahPertukaran").innerHTML = hasil.logLangkah.map((baris) => `<div>${baris}</div>`).join("");
+      });
+
+      document.getElementById("btnSortTerendah").addEventListener("click", () => {
+        const hasil = urutkanTransaksiBubbleSort(riwayatTransaksiGadget, false);
+        renderTabelRiwayatInvoice(hasil.hasilUrut);
+        document.getElementById("infoModeSort").textContent = "Terendah ke Tertinggi";
+        document.getElementById("infoMetrikSort").textContent = `${hasil.jumlahIterasi} putaran pengecekan, ${hasil.jumlahSwap} pertukaran posisi`;
+        document.getElementById("infoFlagOptimasi").textContent = "Pengecekan otomatis berhenti segera setelah seluruh daftar rapi";
+        document.getElementById("logLangkahPertukaran").innerHTML = hasil.logLangkah.map((baris) => `<div>${baris}</div>`).join("");
+      });
+
+      document.getElementById("btnResetDataAwal").addEventListener("click", () => {
+        daftarProdukGadget = katalogProdukAwal.map((item) => ({ ...item }));
+        riwayatTransaksiGadget = dataInvoiceDummyAwal.map((inv) => ({ ...inv }));
+
+        renderKatalogProdukKasir();
+        renderTabelRiwayatInvoice(riwayatTransaksiGadget);
+        perbaruiBadgeJumlahInvoice();
+
+        document.getElementById("infoModeSort").textContent = "Urutan Kronologis Masuk";
+        document.getElementById("infoMetrikSort").textContent = "0 putaran pengecekan, 0 pertukaran posisi";
+        document.getElementById("infoFlagOptimasi").textContent = "Data dikembalikan ke 4 catatan penjualan awal";
+        document.getElementById("logLangkahPertukaran").textContent = "Daftar riwayat transaksi dan stok perangkat telah dikembalikan ke kondisi awal.";
+      });
+
+      // Kontrol Halaman 3 (Uji Validasi & Error)
+      document.getElementById("btnLabCekSn").addEventListener("click", jalankanUjiRegexSnLab);
+      document.getElementById("btnLabCekMember").addEventListener("click", jalankanUjiRegexMemberLab);
+      document.getElementById("btnJalankanSimulasiManual").addEventListener("click", eksekusiTraceTryCatch);
+    }
+
+    document.addEventListener("DOMContentLoaded", inisialisasiAplikasiTechPos);
+  </script>
+</body>
+</html>
