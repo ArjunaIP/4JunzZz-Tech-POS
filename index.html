@@ -398,7 +398,7 @@
           </span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Riwayat Transaksi &amp; Pengurutan Nilai Belanja</h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Pantau seluruh catatan transaksi perangkat di 4JunzZz Tech dan susun ulang daftar berdasarkan nominal belanja tertinggi atau terendah.
+            Pantau seluruh catatan transaksi perangkat di 4JunzZz Tech, hapus transaksi yang dibatalkan, dan susun ulang daftar berdasarkan nominal belanja.
           </p>
         </div>
         <button
@@ -411,7 +411,7 @@
         </button>
       </div>
 
-      <!-- Kontrol Pengurutan & Ringkasan Proses -->
+      <!-- Kontrol Pengurutan, Hapus Data & Ringkasan Proses -->
       <div class="bg-white/95 rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="p-5 sm:p-6 bg-slate-50 border-b border-slate-200 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -442,12 +442,24 @@
                 <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                 <span>Kembalikan Data Awal</span>
               </button>
+
+              <button
+                type="button"
+                id="btnHapusSemuaTransaksi"
+                class="px-4 py-2.5 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold transition cursor-pointer inline-flex items-center gap-2"
+              >
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <span>Hapus Semua Transaksi</span>
+              </button>
             </div>
 
             <span id="labelJumlahInvoice" class="text-xs font-bold bg-tech-950 text-emerald-400 px-3.5 py-1.5 rounded-full border border-slate-800">
               Total: 4 Nota Penjualan
             </span>
           </div>
+
+          <!-- Notifikasi Penghapusan Transaksi -->
+          <div id="notifikasiHapusTransaksi" class="hidden rounded-xl border p-3.5 text-xs font-medium"></div>
 
           <!-- Ringkasan Statistik Pengurutan dalam Bahasa Natural -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -491,6 +503,7 @@
                 <th class="py-3.5 px-4 font-bold">Nomor Seri Garansi</th>
                 <th class="py-3.5 px-4 font-bold">Kode Member</th>
                 <th class="py-3.5 px-4 font-bold text-right">Total Nominal Belanja</th>
+                <th class="py-3.5 px-4 font-bold text-center">Aksi</th>
               </tr>
             </thead>
             <tbody id="bodyTabelInvoice" class="divide-y divide-slate-100 text-sm">
@@ -810,6 +823,12 @@
                 <td class="py-3.5 px-4">Menyusun ulang riwayat transaksi berdasarkan nilai belanja terbesar atau terkecil.</td>
               </tr>
               <tr>
+                <td class="py-3.5 px-4 font-bold text-indigo-700">Manajemen Penghapusan Nota</td>
+                <td class="py-3.5 px-4">Nomor nota transaksi yang dipilih</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-700">Nota terhapus &amp; stok dipulihkan</td>
+                <td class="py-3.5 px-4">Menghapus nota transaksi yang dibatalkan dan mengembalikan stok perangkat ke katalog.</td>
+              </tr>
+              <tr>
                 <td class="py-3.5 px-4 font-bold text-indigo-700">Pengatur Navigasi Halaman</td>
                 <td class="py-3.5 px-4">Pilihan menu tujuan</td>
                 <td class="py-3.5 px-4 font-semibold text-emerald-700">Tampilan halaman aktif</td>
@@ -842,7 +861,7 @@
           </div>
           <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700 space-y-1">
             <p class="font-bold text-white">3. Sinkronisasi Stok &amp; Nota</p>
-            <p class="leading-relaxed">Stok katalog dan daftar riwayat transaksi langsung diperbarui begitu pembayaran tunai dinyatakan berhasil.</p>
+            <p class="leading-relaxed">Stok katalog dan daftar riwayat transaksi langsung diperbarui saat transaksi baru dibuat maupun dihapus.</p>
           </div>
         </div>
       </div>
@@ -899,7 +918,7 @@
 
     /**
      * Data awal (4 dummy invoice) riwayat transaksi penjualan di 4JunzZz Tech POS.
-     * @type {Array<{noInvoice: string, namaProduk: string, jumlahUnit: number, serialNumber: string, kodeMember: string, totalBayar: number}>}
+     * @type {Array<{noInvoice: string, namaProduk: string, jumlahUnit: number, serialNumber: string, kodeMember: string, totalBayar: number, isTransaksiBaru?: boolean}>}
      */
     const dataInvoiceDummyAwal = [
       {
@@ -938,9 +957,15 @@
 
     /**
      * Daftar riwayat transaksi penjualan yang aktif pada sesi aplikasi.
-     * @type {Array<{noInvoice: string, namaProduk: string, jumlahUnit: number, serialNumber: string, kodeMember: string, totalBayar: number}>}
+     * @type {Array<{noInvoice: string, namaProduk: string, jumlahUnit: number, serialNumber: string, kodeMember: string, totalBayar: number, isTransaksiBaru?: boolean}>}
      */
     let riwayatTransaksiGadget = dataInvoiceDummyAwal.map((inv) => ({ ...inv }));
+
+    /**
+     * Counter nomor urut nota agar penomoran nota baru tetap unik meskipun ada nota yang dihapus.
+     * @type {number}
+     */
+    let counterNomorInvoice = dataInvoiceDummyAwal.length;
 
     // =========================================================================
     // 2. FUNGSI NAVIGASI MULTI-PAGE SPA
@@ -1299,14 +1324,16 @@
         // 6. Kurangi stok produk & simpan invoice baru ke riwayat
         produkTerpilih.stok -= jumlahUnit;
 
-        const nomorUrutInvoice = String(riwayatTransaksiGadget.length + 1).padStart(3, "0");
+        counterNomorInvoice += 1;
+        const nomorUrutInvoice = String(counterNomorInvoice).padStart(3, "0");
         const invoiceBaru = {
           noInvoice: `INV-2026-${nomorUrutInvoice}`,
           namaProduk: produkTerpilih.namaProduk,
           jumlahUnit: jumlahUnit,
           serialNumber: teksSn,
           kodeMember: kodeMemberFinal,
-          totalBayar: rincianBiaya.totalAkhir
+          totalBayar: rincianBiaya.totalAkhir,
+          isTransaksiBaru: true
         };
 
         riwayatTransaksiGadget.push(invoiceBaru);
@@ -1373,8 +1400,113 @@
     }
 
     // =========================================================================
-    // 8. FUNGSI INTERAKSI HALAMAN 2 (RIWAYAT TRANSAKSI & PENGURUTAN)
+    // 8. FUNGSI INTERAKSI HALAMAN 2 (RIWAYAT TRANSAKSI, PENGURUTAN & HAPUS DATA)
     // =========================================================================
+
+    /**
+     * Menampilkan notifikasi pada halaman Riwayat Transaksi setelah penghapusan data.
+     *
+     * @param {"sukses" | "peringatan"} jenis - Jenis tampilan notifikasi.
+     * @param {string} pesanHtml - Isi pesan notifikasi dalam HTML.
+     * @returns {void}
+     */
+    function tampilkanNotifikasiRiwayat(jenis, pesanHtml) {
+      const kotak = document.getElementById("notifikasiHapusTransaksi");
+      kotak.classList.remove(
+        "hidden",
+        "bg-rose-50", "border-rose-300", "text-rose-900",
+        "bg-amber-50", "border-amber-300", "text-amber-900"
+      );
+
+      if (jenis === "peringatan") {
+        kotak.classList.add("bg-amber-50", "border-amber-300", "text-amber-900");
+      } else {
+        kotak.classList.add("bg-rose-50", "border-rose-300", "text-rose-900");
+      }
+
+      kotak.innerHTML = pesanHtml;
+    }
+
+    /**
+     * Menghapus satu transaksi berdasarkan nomor nota (noInvoice),
+     * mengembalikan stok perangkat jika berasal dari transaksi kasir baru,
+     * dan memperbarui tampilan tabel serta badge.
+     *
+     * @param {string} noInvoiceTarget - Nomor nota transaksi yang akan dihapus.
+     * @returns {void}
+     */
+    function hapusTransaksiByInvoice(noInvoiceTarget) {
+      const indeksTarget = riwayatTransaksiGadget.findIndex((inv) => inv.noInvoice === noInvoiceTarget);
+      if (indeksTarget === -1) return;
+
+      const transaksiDihapus = riwayatTransaksiGadget[indeksTarget];
+      const konfirmasi = window.confirm(
+        `Hapus data transaksi ${transaksiDihapus.noInvoice} (${transaksiDihapus.namaProduk} — ${formatMataUangRupiah(transaksiDihapus.totalBayar)})?`
+      );
+
+      if (!konfirmasi) return;
+
+      // Kembalikan stok perangkat apabila nota berasal dari transaksi baru di sesi ini
+      if (transaksiDihapus.isTransaksiBaru) {
+        const produkTerkait = daftarProdukGadget.find((item) => item.namaProduk === transaksiDihapus.namaProduk);
+        if (produkTerkait) {
+          produkTerkait.stok += transaksiDihapus.jumlahUnit;
+          renderKatalogProdukKasir();
+          perbaruiKalkulatorTagihan();
+        }
+      }
+
+      riwayatTransaksiGadget.splice(indeksTarget, 1);
+
+      renderTabelRiwayatInvoice(riwayatTransaksiGadget);
+      perbaruiBadgeJumlahInvoice();
+
+      tampilkanNotifikasiRiwayat(
+        "sukses",
+        `Nota transaksi <strong>${transaksiDihapus.noInvoice}</strong> (${transaksiDihapus.namaProduk}) berhasil dihapus dari riwayat.`
+      );
+    }
+
+    /**
+     * Menghapus seluruh catatan transaksi dari riwayat penjualan dan memulihkan stok sesi.
+     *
+     * @returns {void}
+     */
+    function hapusSemuaTransaksi() {
+      if (riwayatTransaksiGadget.length === 0) {
+        tampilkanNotifikasiRiwayat("peringatan", "Daftar riwayat transaksi sudah kosong.");
+        return;
+      }
+
+      const konfirmasi = window.confirm(
+        `Apakah Anda yakin ingin menghapus semua (${riwayatTransaksiGadget.length}) data transaksi dari riwayat?`
+      );
+
+      if (!konfirmasi) return;
+
+      // Pulihkan stok untuk semua transaksi baru yang dihapus
+      riwayatTransaksiGadget.forEach((inv) => {
+        if (inv.isTransaksiBaru) {
+          const produkTerkait = daftarProdukGadget.find((item) => item.namaProduk === inv.namaProduk);
+          if (produkTerkait) {
+            produkTerkait.stok += inv.jumlahUnit;
+          }
+        }
+      });
+
+      riwayatTransaksiGadget = [];
+
+      renderKatalogProdukKasir();
+      perbaruiKalkulatorTagihan();
+      renderTabelRiwayatInvoice(riwayatTransaksiGadget);
+      perbaruiBadgeJumlahInvoice();
+
+      document.getElementById("infoModeSort").textContent = "Daftar Kosong";
+      document.getElementById("infoMetrikSort").textContent = "0 putaran pengecekan, 0 pertukaran posisi";
+      document.getElementById("logLangkahPertukaran").textContent = "Seluruh riwayat transaksi telah dihapus.";
+
+      tampilkanNotifikasiRiwayat("sukses", "Seluruh data transaksi berhasil dihapus.");
+    }
 
     /**
      * Merender baris tabel riwayat invoice pada Halaman 2 dan memperbarui total pendapatan.
@@ -1389,6 +1521,19 @@
 
       tbody.innerHTML = "";
       let akumulasiPendapatan = 0;
+
+      if (daftarDataInvoice.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 px-4 text-center text-slate-500 text-xs sm:text-sm">
+              Belum ada data transaksi tersimpan. Lakukan transaksi di halaman <strong>Kasir</strong> atau klik <strong>Kembalikan Data Awal</strong>.
+            </td>
+          </tr>
+        `;
+        labelJumlah.textContent = "Total: 0 Nota Penjualan";
+        labelPendapatan.textContent = formatMataUangRupiah(0);
+        return;
+      }
 
       daftarDataInvoice.forEach((inv, indeks) => {
         akumulasiPendapatan += inv.totalBayar;
@@ -1408,10 +1553,25 @@
             <td class="py-3.5 px-4 text-xs text-indigo-700 font-semibold">${inv.serialNumber}</td>
             <td class="py-3.5 px-4">${tampilanMember}</td>
             <td class="py-3.5 px-4 text-right font-extrabold text-slate-900">${formatMataUangRupiah(inv.totalBayar)}</td>
+            <td class="py-3.5 px-4 text-center">
+              <button
+                type="button"
+                onclick="hapusTransaksiByInvoice('${inv.noInvoice}')"
+                title="Hapus transaksi ${inv.noInvoice}"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-semibold transition cursor-pointer"
+              >
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Hapus</span>
+              </button>
+            </td>
           </tr>
         `;
         tbody.insertAdjacentHTML("beforeend", barisHtml);
       });
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
 
       labelJumlah.textContent = `Total: ${daftarDataInvoice.length} Nota Penjualan`;
       labelPendapatan.textContent = formatMataUangRupiah(akumulasiPendapatan);
@@ -1683,6 +1843,9 @@
       document.getElementById("btnResetDataAwal").addEventListener("click", () => {
         daftarProdukGadget = katalogProdukAwal.map((item) => ({ ...item }));
         riwayatTransaksiGadget = dataInvoiceDummyAwal.map((inv) => ({ ...inv }));
+        counterNomorInvoice = dataInvoiceDummyAwal.length;
+
+        document.getElementById("notifikasiHapusTransaksi").classList.add("hidden");
 
         renderKatalogProdukKasir();
         renderTabelRiwayatInvoice(riwayatTransaksiGadget);
@@ -1693,6 +1856,8 @@
         document.getElementById("infoFlagOptimasi").textContent = "Data dikembalikan ke 4 catatan penjualan awal";
         document.getElementById("logLangkahPertukaran").textContent = "Daftar riwayat transaksi dan stok perangkat telah dikembalikan ke kondisi awal.";
       });
+
+      document.getElementById("btnHapusSemuaTransaksi").addEventListener("click", hapusSemuaTransaksi);
 
       // Kontrol Halaman 3 (Uji Validasi & Error)
       document.getElementById("btnLabCekSn").addEventListener("click", jalankanUjiRegexSnLab);
